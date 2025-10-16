@@ -29,19 +29,17 @@ camera.set(cv2.CAP_PROP_FRAME_WIDTH, WIDTH)
 camera.set(cv2.CAP_PROP_FRAME_HEIGHT, HEIGHT)
 camera.set(1, 280)
 
-stereo = cv2.StereoSGBM_create(
-    minDisparity=2,
-    numDisparities=160,
-    blockSize=7,              # меньше, чем 25
-    P1=8 * 3 * 7 ** 2,        # “сглаживание” для маленьких различий
-    P2=32 * 3 * 7 ** 2,       # для больших перепадов
-    disp12MaxDiff=1,
-    uniquenessRatio=10,
-    speckleWindowSize=100,
-    speckleRange=32,
-    preFilterCap=63,
-    mode=cv2.STEREO_SGBM_MODE_SGBM_3WAY
-)
+stereo = cv2.StereoBM_create(numDisparities=numDisparities, blockSize=blockSize)
+stereo.setMinDisparity(minDisparity)
+stereo.setTextureThreshold(textureThreshold)
+stereo.setUniquenessRatio(uniquenessRatio)
+stereo.setPreFilterCap(preFilterCap)
+stereo.setPreFilterSize(preFilterSize)
+stereo.setPreFilterType(preFilterType)
+stereo.setSpeckleRange(speckleRange)
+stereo.setSpeckleWindowSize(speckleWindowSize)
+stereo.setDisp12MaxDiff(disp12MaxDiff)
+
 
 
 with open(CAMERA_PARAM) as fp:
